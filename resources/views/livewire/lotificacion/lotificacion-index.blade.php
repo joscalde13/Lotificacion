@@ -17,14 +17,14 @@
 
         <div class="mb-4 flex items-center justify-between">
             <div class="grid gap-2 text-sm md:grid-cols-2 lg:grid-cols-4">
-                <div>🟢 Lote disponible</div>
-                <div>🔴 Lote vendido</div>
-                <div>🟡 Reserva de oficina</div>
-                <div>🟣 Pendiente de enganche</div>
+                <div>🟢  Lote disponible</div>
+                <div>🔴  Lote vendido</div>
+                <div>🟡  Reserva de oficina</div>
+                <div>🟣  Pendiente de enganche</div>
             </div>
 
             <a href="{{ route('lotificacion.reporte') }}" wire:navigate class="rounded-md bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700 dark:bg-emerald-700 dark:hover:bg-emerald-800">
-                ⬇ Descargar reporte
+             Descargar reporte
             </a>
         </div>
 

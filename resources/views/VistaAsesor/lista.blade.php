@@ -23,13 +23,13 @@
         }
 
         :root {
-            --bg: #0d1117;
-            --surface: #161b22;
-            --border: #30363d;
-            --accent: #58a6ff;
-            --text: #e6edf3;
-            --muted: #8b949e;
-            --card: #21262d;
+            --bg: #f8f9fa;
+            --surface: #ffffff;
+            --border: #e5e7eb;
+            --accent: #2563eb;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --card: #ffffff;
             --radius: 12px;
         }
 
@@ -76,7 +76,28 @@
         .topbar a.back-btn:hover {
             color: var(--text);
             border-color: var(--accent);
-            background: rgba(88, 166, 255, .08);
+            background: rgba(37, 99, 235, .08);
+        }
+
+        #btn-ir-login {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 6px;
+            transition: all .2s;
+            text-decoration: none;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            gap: 8px;
+        }
+
+        #btn-ir-login:hover {
+            background: #1d4ed8;
+            color: white;
+            border-color: transparent;
         }
 
         .topbar-title {
@@ -189,13 +210,13 @@
         }
 
         .lote-btn:hover {
-            background: rgba(88, 166, 255, .06);
-            border-color: rgba(88, 166, 255, .4);
+            background: rgba(37, 99, 235, .06);
+            border-color: rgba(37, 99, 235, .4);
         }
 
         .lote-btn.active {
             border-color: var(--accent);
-            background: rgba(88, 166, 255, .1);
+            background: rgba(37, 99, 235, .1);
         }
 
         .lote-btn-code {
@@ -324,7 +345,14 @@
             <a href="{{ route('home') }}" class="back-btn" id="btn-volver-inicio">← Volver</a>
             <span class="topbar-title">Lista de Lotes</span>
         </div>
-        <a href="{{ route('login') }}" class="back-btn" id="btn-ir-login">🔐 Iniciar sesión</a>
+        <a href="{{ route('login') }}" id="btn-ir-login">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                <polyline points="10 17 15 12 10 7"></polyline>
+                <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+            Iniciar sesión
+        </a>
     </header>
 
     <main>
