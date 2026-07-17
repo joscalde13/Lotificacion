@@ -39,10 +39,17 @@ class AsesorController extends Controller
             ->sortBy('codigo', SORT_NATURAL)
             ->mapWithKeys(fn (Lote $lote): array => [
                 $lote->codigo => [
-                    'codigo'      => $lote->codigo,
-                    'estado'      => $lote->estado,
-                    'color'       => $lote->color(),
-                    'estado_label' => $lote->estadoLabel(),
+                    'codigo'           => $lote->codigo,
+                    'estado'           => $lote->estado,
+                    'color'            => $lote->color(),
+                    'estado_label'     => $lote->estadoLabel(),
+                    'nombre_adquiriente' => $lote->nombre_adquiriente ?: 'No registrado',
+                    'observaciones'    => $lote->observaciones ?: 'Sin observaciones',
+                    'fecha_cambio'     => $lote->getRawOriginal('fecha_cambio_estado')
+                        ? \Illuminate\Support\Carbon::parse($lote->getRawOriginal('fecha_cambio_estado'), 'UTC')
+                            ->timezone('America/Guatemala')
+                            ->format('d/m/Y H:i')
+                        : 'Sin registro',
                 ],
             ])
             ->all();

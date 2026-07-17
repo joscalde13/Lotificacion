@@ -223,6 +223,88 @@
             border-radius: 8px;
         }
 
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.64);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            z-index: 50;
+        }
+
+        .modal-overlay.visible {
+            display: flex;
+        }
+
+        .modal {
+            width: min(100%, 560px);
+            background: var(--card);
+            border-radius: 18px;
+            box-shadow: 0 24px 64px rgba(15, 23, 42, 0.3);
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        .modal-header {
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+            margin: 0 0 8px;
+        }
+
+        .modal-state {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .modal-close {
+            border: none;
+            background: transparent;
+            color: var(--text);
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 24px;
+            display: grid;
+            gap: 18px;
+        }
+
+        .modal-field {
+            display: grid;
+            gap: 6px;
+        }
+
+        .modal-field.full-width {
+            width: 100%;
+        }
+
+        .modal-field-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+
+        .modal-field-value {
+            font-size: 15px;
+            color: var(--text);
+            font-weight: 600;
+        }
+
         footer {
             text-align: center;
             padding: 16px;
@@ -275,6 +357,9 @@
                                 class="lote-btn"
                                 data-codigo="{{ strtolower($codigo) }}"
                                 data-estado="{{ strtolower($lote['estado_label']) }}"
+                                data-nombre="{{ $lote['nombre_adquiriente'] }}"
+                                data-fecha="{{ $lote['fecha_cambio'] }}"
+                                data-observaciones="{{ $lote['observaciones'] }}"
                                 title="{{ $lote['estado_label'] }}"
                                 style="background-color: {{ $lote['color'] }}22; border-color: {{ $lote['color'] }};"
                             >
@@ -288,6 +373,32 @@
             </div>
         </div>
     </main>
+
+    <div class="modal-overlay" id="lote-modal-overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="lote-modal-title">
+            <div class="modal-header">
+                <div>
+                    <h2 id="lote-modal-title">Lote <span id="modal-lote-codigo"></span></h2>
+                    <p id="modal-lote-estado" class="modal-state"></p>
+                </div>
+                <button type="button" class="modal-close" id="modal-close-btn" aria-label="Cerrar modal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-field">
+                    <span class="modal-field-label">Nombre de quien está</span>
+                    <span id="modal-lote-nombre" class="modal-field-value"></span>
+                </div>
+                <div class="modal-field">
+                    <span class="modal-field-label">Fecha de cambio</span>
+                    <span id="modal-lote-fecha" class="modal-field-value"></span>
+                </div>
+                <div class="modal-field full-width">
+                    <span class="modal-field-label">Observaciones</span>
+                    <span id="modal-lote-observaciones" class="modal-field-value"></span>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <footer>
         &copy; {{ date('Y') }} Lotificación Nueva Jerusalem &mdash; Portal de Asesores
@@ -326,6 +437,48 @@
             }
             empty.style.display = (visiblesTotal === 0) ? 'block' : 'none';
         }
+
+        function openLoteModal(lote) {
+            document.getElementById('modal-lote-codigo').textContent = lote.codigo;
+            document.getElementById('modal-lote-estado').textContent = lote.estadoLabel || lote.estado;
+            document.getElementById('modal-lote-nombre').textContent = lote.nombreAdquiriente || 'No registrado';
+            document.getElementById('modal-lote-fecha').textContent = lote.fechaCambio || 'Sin registro';
+            document.getElementById('modal-lote-observaciones').textContent = lote.observaciones || 'Sin observaciones';
+            document.getElementById('lote-modal-overlay').classList.add('visible');
+            document.getElementById('lote-modal-overlay').setAttribute('aria-hidden', 'false');
+        }
+
+        function closeLoteModal() {
+            document.getElementById('lote-modal-overlay').classList.remove('visible');
+            document.getElementById('lote-modal-overlay').setAttribute('aria-hidden', 'true');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const lotes = document.querySelectorAll('.lote-btn');
+            lotes.forEach(item => {
+                item.addEventListener('click', function () {
+                    openLoteModal({
+                        codigo: this.dataset.codigo?.toUpperCase() || '',
+                        estadoLabel: this.title || this.dataset.estado || '',
+                        nombreAdquiriente: this.dataset.nombre || 'No registrado',
+                        fechaCambio: this.dataset.fecha || 'Sin registro',
+                        observaciones: this.dataset.observaciones || 'Sin observaciones',
+                    });
+                });
+            });
+
+            document.getElementById('modal-close-btn').addEventListener('click', closeLoteModal);
+            document.getElementById('lote-modal-overlay').addEventListener('click', function (event) {
+                if (event.target === this) {
+                    closeLoteModal();
+                }
+            });
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && document.getElementById('lote-modal-overlay').classList.contains('visible')) {
+                    closeLoteModal();
+                }
+            });
+        });
     </script>
 
 </body>
